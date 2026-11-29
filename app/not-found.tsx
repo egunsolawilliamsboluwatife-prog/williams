@@ -1,13 +1,16 @@
-import Link from "next/link";
+import { person } from "@/data/opening";
 
 export default function NotFound() {
   return (
     <main className="missing">
-      <p className="kicker">Missing reel</p>
-      <h1>This frame is empty.</h1>
-      <Link className="btn solid" href="/">
-        Back to the cut room
-      </Link>
+      <h1>{person.name}</h1>
+      <p>{person.role}</p>
+      <p>
+        <a href={`mailto:${person.email}`}>{person.email}</a>
+      </p>
+      <p>
+        <a href="/">Home</a>
+      </p>
     </main>
   );
 }

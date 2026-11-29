@@ -1,11 +1,11 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
+import { Instrument_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
+import { person, film } from "@/data/opening";
 
 const serif = Instrument_Serif({
   subsets: ["latin"],
   weight: "400",
-  style: ["normal", "italic"],
   display: "swap",
   variable: "--font-serif",
 });
@@ -16,32 +16,43 @@ const sans = Instrument_Sans({
   variable: "--font-sans",
 });
 
-const mono = IBM_Plex_Mono({
-  subsets: ["latin"],
-  weight: ["400", "500"],
-  display: "swap",
-  variable: "--font-mono",
-});
+const host = process.env.VERCEL_URL;
 
 export const metadata: Metadata = {
-  title: "The Cut Room — Williams",
-  description:
-    "Williams is a freelance YouTube editor in Lagos. Documentary, map, business explainer, biography, and motion-graphics edits.",
+  metadataBase: host ? new URL(`https://${host}`) : new URL("http://localhost:3000"),
+  title: person.name,
+  description: person.role,
   openGraph: {
-    title: "The Cut Room — Williams",
-    description: "Documentary, map, business explainer, biography, and motion-graphics edits. Cut in Lagos.",
+    type: "website",
+    title: person.name,
+    description: person.role,
+    images: [
+      {
+        url: film.poster,
+        width: 720,
+        height: 1280,
+        alt: "A woman stands at a lake-house pool, the still from a realtor Reel.",
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: person.name,
+    description: person.role,
+    images: [film.poster],
   },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#060911",
+  themeColor: "#163246",
   width: "device-width",
   initialScale: 1,
+  viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" data-chapter="hero" className={`${serif.variable} ${sans.variable} ${mono.variable}`}>
+    <html lang="en" className={`${serif.variable} ${sans.variable}`}>
       <body>{children}</body>
     </html>
   );

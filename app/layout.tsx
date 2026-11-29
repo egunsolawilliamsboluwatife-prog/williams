@@ -29,8 +29,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: film.poster,
-        width: 720,
-        height: 1280,
+        width: film.width,
+        height: film.height,
         alt: "A woman stands at a lake-house pool, the still from a realtor Reel.",
       },
     ],

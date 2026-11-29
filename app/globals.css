@@ -42,6 +42,7 @@ h1, p { margin: 0; }
   background: var(--lake);
 }
 
+.wash,
 .plate,
 .film,
 .stage {
@@ -51,11 +52,22 @@ h1, p { margin: 0; }
   height: 100%;
 }
 
-.plate {
+.wash {
   z-index: 0;
   object-fit: cover;
   object-position: center center;
-  background: var(--lake);
+  filter: blur(42px);
+  transform: scale(1.12);
+  pointer-events: none;
+}
+
+.is-live .wash { visibility: hidden; }
+
+.plate {
+  z-index: 1;
+  object-fit: contain;
+  object-position: center center;
+  background: transparent;
   transition: opacity 0.45s linear;
 }
 
@@ -63,7 +75,7 @@ h1, p { margin: 0; }
 
 .film {
   z-index: 1;
-  object-fit: cover;
+  object-fit: contain;
   object-position: center center;
   opacity: 0;
   pointer-events: none;
@@ -257,13 +269,14 @@ h1 {
   .slate { max-width: 36ch; font-size: 0.92rem; }
   .lower {
     position: absolute;
-    left: 4.2vw;
-    top: 54%;
-    bottom: auto;
-    gap: 14px;
-    max-width: min(640px, 48vw);
+    left: 28px;
+    bottom: 32px;
+    top: auto;
+    gap: 12px;
+    width: min(26rem, calc(50vw - 50svh * 9 / 16 - 48px));
+    max-width: none;
   }
-  h1 { font-size: clamp(4.5rem, 6.5vw, 6.7rem); }
+  h1 { font-size: clamp(2.5rem, 4vw, 4.8rem); }
   .role { font-size: 1.05rem; }
   .email { font-size: 1.02rem; }
 }

@@ -4,12 +4,12 @@ export const person = {
   email: "egunsolawilliams1910@gmail.com",
 } as const;
 
-/** Compressed master only. 608×1080, 57.16s, H.264, faststart. Not a 4K file. */
+/** 1080×1920 transcode of the same 57.16s film. H.264, faststart. Not 4K. */
 export const film = {
   id: "05",
   src: "/opening/05.mp4",
   poster: "/opening/05-poster.jpg",
-  width: 608,
-  height: 1080,
+  width: 1080,
+  height: 1920,
   label: "57-second realtor Reel. Talking head, captions, drone. Client-brief edit.",
 } as const;

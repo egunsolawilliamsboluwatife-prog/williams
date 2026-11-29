@@ -100,12 +100,13 @@ export function Opening() {
   }
 
   return (
-    <main className={reduced ? "opening is-reduced" : "opening"}>
+    <main className={reduced ? "opening is-reduced" : live ? "opening is-live" : "opening"}>
+      <img className="wash" src={film.poster} alt="" width={film.width} height={film.height} aria-hidden="true" />
       <img
         className={live && (showCanvas || showDomPicture) ? "plate is-hidden" : "plate"}
         src={film.poster}
-        width={720}
-        height={1280}
+        width={film.width}
+        height={film.height}
         alt="A woman stands at a lake-house pool. Still from a 57-second realtor Reel."
         fetchPriority="high"
         decoding="async"
@@ -121,7 +122,7 @@ export function Opening() {
         muted
         playsInline
         loop
-        preload="auto"
+        preload="metadata"
         aria-hidden={showCanvas ? true : undefined}
         aria-label="05, a 57-second realtor Reel"
         onPlaying={() => {
